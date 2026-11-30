@@ -70,9 +70,7 @@ class _NoteEditorBodyState extends ConsumerState<NoteEditorBody>
   late bool _editing;
   String _lastTitle = '';
   String _lastJson = '';
-
-  /// Pictures copied in during this session (to clean up if never used).
-  final Set<String> _pickedPaths = <String>{};
+  
 
   @override
   void initState() {
@@ -114,7 +112,7 @@ class _NoteEditorBodyState extends ConsumerState<NoteEditorBody>
     WidgetsBinding.instance.removeObserver(this);
     _debounce?.cancel();
     _changesSub?.cancel();
-    _queueSave(finalPass: true); // reads everything before the controllers die
+    _queueSave(); // reads everything before the controllers die
     _titleController.dispose();
     _controller.dispose();
     _editorFocus.dispose();
@@ -147,17 +145,14 @@ class _NoteEditorBodyState extends ConsumerState<NoteEditorBody>
     return buffer.toString().trim();
   }
 
-  static Set<String> _imagePaths(Document doc) {
-    final paths = <String>{};
-    for (final op in doc.toDelta().toList()) {
-      final data = op.data;
-      if (data is Map && data[kNoteImageType] is String) {
-        final parsed = NoteImageData.tryParse(data[kNoteImageType]);
-        if (parsed != null) paths.add(parsed.path);
-      }
-    }
-    return paths;
-  }
+  static final RegExp _imagePathPattern =
+    RegExp(r'images/[A-Za-z0-9_\-]+\.[A-Za-z0-9]+');
+
+  /// Every picture path used in the saved JSON text.
+  static Set<String> _imagePathsIn(String json) => _imagePathPattern
+      .allMatches(json)
+      .map((m) => m.group(0)!)
+      .toSet();
 
   // ------------------------------------------------------------------ saving
 
@@ -165,16 +160,15 @@ class _NoteEditorBodyState extends ConsumerState<NoteEditorBody>
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 700), _queueSave);
   }
-
-  void _queueSave({bool finalPass = false}) {
+  
+  void _queueSave() {
     // Take a snapshot now; the actual saving happens later in the queue.
     final title = _titleController.text.trim();
     final json = _encode(_controller.document);
     final text = _plainText(_controller.document);
-    final images = _imagePaths(_controller.document);
-    final picked = Set<String>.of(_pickedPaths);
+    final images = _imagePathsIn(json);
     _saveQueue = _saveQueue
-        .then((_) => _persist(title, json, text, images, picked, finalPass))
+        .then((_) => _persist(title, json, text, images))
         .catchError((Object _) {});
   }
 
@@ -183,19 +177,8 @@ class _NoteEditorBodyState extends ConsumerState<NoteEditorBody>
     String json,
     String text,
     Set<String> images,
-    Set<String> picked,
-    bool finalPass,
   ) async {
     if (_noteId == null) {
-      // Never save an empty new note.
-      if (title.isEmpty && text.isEmpty && images.isEmpty) {
-        if (finalPass) {
-          for (final path in picked) {
-            await ImageStorage.deleteFile(path);
-          }
-        }
-        return;
-      }
       _noteId = await _repo.createNote(
         folderId: _folderId,
         title: title,
@@ -216,15 +199,7 @@ class _NoteEditorBodyState extends ConsumerState<NoteEditorBody>
     }
 
     final id = _noteId;
-    if (id != null) {
-      await _repo.syncImages(id, images);
-      if (finalPass) await _repo.pruneImages(id, images);
-    }
-    if (finalPass) {
-      for (final path in picked.difference(images)) {
-        await ImageStorage.deleteFile(path);
-      }
-    }
+    if (id != null) await _repo.syncImages(id, images);
   }
 
   // ----------------------------------------------------------------- actions
@@ -246,7 +221,6 @@ class _NoteEditorBodyState extends ConsumerState<NoteEditorBody>
     if (file == null || !mounted) return;
     final relativePath = await ImageStorage.importFile(file.path);
     if (!mounted) return;
-    _pickedPaths.add(relativePath);
 
     final selection = _controller.selection;
     final maxIndex = _controller.document.length - 1;

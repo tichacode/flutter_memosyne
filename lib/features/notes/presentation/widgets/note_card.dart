@@ -15,8 +15,8 @@ class NoteCard extends StatelessWidget {
   });
 
   final Note note;
-  final bool selecting;
-  final bool selected;
+  final bool selecting; // in select note process or not
+  final bool selected; // this note are selected or not
   final VoidCallback onTap;
   final VoidCallback onLongPress;
 

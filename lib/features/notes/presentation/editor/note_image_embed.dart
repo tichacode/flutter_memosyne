@@ -111,7 +111,11 @@ class _NoteImageView extends StatelessWidget {
           final aligned = Align(alignment: Alignment.centerLeft, child: image);
           if (embedContext.readOnly) return aligned;
           return GestureDetector(
-            onTap: () => _showOptions(context),
+            onTap: () {
+              FocusManager.instance.primaryFocus?.unfocus();
+              _showOptions(context);
+              FocusNode().requestFocus();
+            },
             child: aligned,
           );
         },
@@ -131,7 +135,8 @@ class _NoteImageView extends StatelessWidget {
   }
 
   void _setSize(NoteImageSize size) {
-    final offset = embedContext.node.documentOffset;
+    final embed = getEmbedNode(embedContext.controller, embedContext.controller.selection.baseOffset);
+    final offset = embed.offset;
     embedContext.controller.replaceText(
       offset,
       1,
@@ -141,7 +146,8 @@ class _NoteImageView extends StatelessWidget {
   }
 
   void _delete() {
-    final offset = embedContext.node.documentOffset;
+    final embed = getEmbedNode(embedContext.controller, embedContext.controller.selection.baseOffset);
+    final offset = embed.offset;
     embedContext.controller.replaceText(offset, 1, '', null);
   }
 

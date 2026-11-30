@@ -5,9 +5,9 @@ import 'package:memosyne/core/database/app_database.dart';
 import 'package:memosyne/core/theme/app_theme.dart';
 import 'package:memosyne/features/notes/presentation/widgets/folder_drawer.dart';
 import 'package:memosyne/features/notes/presentation/widgets/note_card.dart';
+import 'package:memosyne/features/notes/presentation/widgets/move_to_folder_sheet.dart';
 import 'package:memosyne/features/notes/providers.dart';
 import 'package:memosyne/l10n/app_localizations.dart';
-import 'package:memosyne/features/notes/presentation/widgets/move_to_folder_sheet.dart';
 
 class NotesPage extends ConsumerStatefulWidget {
   const NotesPage({super.key});
@@ -22,9 +22,10 @@ class _NotesPageState extends ConsumerState<NotesPage> {
 
   bool get _selecting => _selected.isNotEmpty;
 
+  // for handle selected note
   void _toggle(int id) {
     setState(() {
-      if (!_selected.remove(id)) _selected.add(id);
+      if (!_selected.remove(id)) _selected.add(id); // if not in _selected set >> add / if in >> remove
     });
   }
 
@@ -133,7 +134,7 @@ class _NotesPageState extends ConsumerState<NotesPage> {
               ),
         body: Column(
           children: [
-            _SearchBarButton(
+            if (!_selecting) _SearchBarButton(
               hint: l10n.searchHint,
               onTap: () => context.push('/search/notes'),
             ),

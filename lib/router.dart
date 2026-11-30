@@ -19,7 +19,10 @@ final GoRouter appRouter = GoRouter(
       branches: [
         StatefulShellBranch(
           routes: [
-            GoRoute(path: '/bot', builder: (context, state) => const BlankPage()),
+            GoRoute(
+              path: '/bot', 
+              builder: (context, state) => const BlankPage()
+            ),
           ],
         ),
         StatefulShellBranch(

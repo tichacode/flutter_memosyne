@@ -10,7 +10,7 @@ part 'app_database.g.dart';
 
 class Folders extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get name => text().withLength(min: 1, max: 60).unique()();
+  TextColumn get name => text().withLength(min: 1, max: 50).unique()();
   IntColumn get createdAt => integer()();
 }
 

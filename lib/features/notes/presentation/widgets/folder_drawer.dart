@@ -12,68 +12,6 @@ import 'package:memosyne/l10n/app_localizations.dart';
 class FolderDrawer extends ConsumerWidget {
   const FolderDrawer({super.key});
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final folders = ref.watch(foldersProvider).value ?? const <Folder>[];
-    final counts =
-        ref.watch(folderCountsProvider).value ?? const FolderCounts();
-    final selectedId = ref.watch(selectedFolderIdProvider);
-    final repo = ref.read(notesRepositoryProvider);
-
-    void select(int? id) {
-      ref.read(selectedFolderIdProvider.notifier).select(id);
-      Navigator.of(context).pop(); // close drawer
-    }
-
-    return Drawer(
-      child: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.yellow,
-                  foregroundColor: AppColors.maroon,
-                  side: const BorderSide(color: AppColors.maroon, width: 1.5),
-                ),
-                onPressed: () => showFolderNameDialog(
-                  context,
-                  title: l10n.addFolder,
-                  onSubmit: repo.addFolder,
-                ),
-                icon: const Icon(Icons.create_new_folder_outlined),
-                label: Text(l10n.addFolder),
-              ),
-            ),
-            Expanded(
-              child: ListView(
-                children: [
-                  _FolderTile(
-                    label: l10n.allNotes,
-                    count: counts.total,
-                    selected: selectedId == null,
-                    onTap: () => select(null),
-                  ),
-                  for (final folder in folders)
-                    _FolderTile(
-                      label: folder.name,
-                      count: counts.byFolder[folder.id] ?? 0,
-                      selected: selectedId == folder.id,
-                      onTap: () => select(folder.id),
-                      onLongPress: () =>
-                          _showFolderMenu(context, ref, repo, folder),
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Future<void> _showFolderMenu(
     BuildContext context,
     WidgetRef ref,
@@ -144,6 +82,68 @@ class FolderDrawer extends ConsumerWidget {
     if (ref.read(selectedFolderIdProvider) == folder.id) {
       ref.read(selectedFolderIdProvider.notifier).select(null);
     }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final folders = ref.watch(foldersProvider).value ?? const <Folder>[];
+    final counts =
+        ref.watch(folderCountsProvider).value ?? const FolderCounts();
+    final selectedId = ref.watch(selectedFolderIdProvider);
+    final repo = ref.read(notesRepositoryProvider);
+
+    void select(int? id) {
+      ref.read(selectedFolderIdProvider.notifier).select(id);
+      Navigator.of(context).pop(); // close drawer
+    }
+
+    return Drawer(
+      child: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.yellow,
+                  foregroundColor: AppColors.maroon,
+                  side: const BorderSide(color: AppColors.maroon, width: 1.5),
+                ),
+                onPressed: () => showFolderNameDialog(
+                  context,
+                  title: l10n.addFolder,
+                  onSubmit: repo.addFolder,
+                ),
+                icon: const Icon(Icons.create_new_folder_outlined),
+                label: Text(l10n.addFolder),
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                children: [
+                  _FolderTile(
+                    label: l10n.allNotes,
+                    count: counts.total,
+                    selected: selectedId == null,
+                    onTap: () => select(null),
+                  ),
+                  for (final folder in folders)
+                    _FolderTile(
+                      label: folder.name,
+                      count: counts.byFolder[folder.id] ?? 0,
+                      selected: selectedId == folder.id,
+                      onTap: () => select(folder.id),
+                      onLongPress: () =>
+                          _showFolderMenu(context, ref, repo, folder),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
