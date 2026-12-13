@@ -8,6 +8,7 @@ import 'package:memosyne/features/notes/presentation/widgets/note_card.dart';
 import 'package:memosyne/features/notes/presentation/widgets/move_to_folder_sheet.dart';
 import 'package:memosyne/features/notes/providers.dart';
 import 'package:memosyne/l10n/app_localizations.dart';
+import 'package:memosyne/shared/widgets/search_pill.dart';
 
 class NotesPage extends ConsumerStatefulWidget {
   const NotesPage({super.key});
@@ -130,11 +131,16 @@ class _NotesPageState extends ConsumerState<NotesPage> {
                     tooltip: l10n.addNote,
                     onPressed: _addNote,
                   ),
+                  IconButton(
+                    tooltip: AppLocalizations.of(context)!.settingsTitle,
+                    icon: const Icon(Icons.settings_outlined),
+                    onPressed: () => context.push('/settings'),
+                  ),
                 ],
               ),
         body: Column(
           children: [
-            if (!_selecting) _SearchBarButton(
+            if (!_selecting) SearchPill(
               hint: l10n.searchHint,
               onTap: () => context.push('/search/notes'),
             ),
@@ -184,46 +190,46 @@ class _NotesPageState extends ConsumerState<NotesPage> {
 }
 
 /// Looks like a search field, but tapping it opens the (blank) search page.
-class _SearchBarButton extends StatelessWidget {
-  const _SearchBarButton({required this.hint, required this.onTap});
+// class _SearchBarButton extends StatelessWidget {
+//   const _SearchBarButton({required this.hint, required this.onTap});
 
-  final String hint;
-  final VoidCallback onTap;
+//   final String hint;
+//   final VoidCallback onTap;
 
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          height: 44,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: AppColors.paper,
-            borderRadius: BorderRadius.circular(22),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x26000000),
-                blurRadius: 4,
-                offset: Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  hint,
-                  style: const TextStyle(color: AppColors.maroonSoft),
-                ),
-              ),
-              const Icon(Icons.search, color: AppColors.maroon),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Padding(
+//       padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+//       child: GestureDetector(
+//         onTap: onTap,
+//         behavior: HitTestBehavior.opaque,
+//         child: Container(
+//           height: 44,
+//           padding: const EdgeInsets.symmetric(horizontal: 16),
+//           decoration: BoxDecoration(
+//             color: AppColors.paper,
+//             borderRadius: BorderRadius.circular(22),
+//             boxShadow: const [
+//               BoxShadow(
+//                 color: Color(0x26000000),
+//                 blurRadius: 4,
+//                 offset: Offset(0, 2),
+//               ),
+//             ],
+//           ),
+//           child: Row(
+//             children: [
+//               Expanded(
+//                 child: Text(
+//                   hint,
+//                   style: const TextStyle(color: AppColors.maroonSoft),
+//                 ),
+//               ),
+//               const Icon(Icons.search, color: AppColors.maroon),
+//             ],
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
