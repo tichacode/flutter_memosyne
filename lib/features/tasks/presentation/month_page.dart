@@ -7,14 +7,13 @@ import 'package:memosyne/core/utils/date_keys.dart';
 import 'package:memosyne/features/tasks/data/task_models.dart';
 import 'package:memosyne/features/tasks/data/tasks_repository.dart';
 import 'package:memosyne/features/tasks/presentation/widgets/task_card.dart';
-import 'package:memosyne/features/tasks/presentation/widgets/repeat_dialog.dart';
-import 'package:memosyne/features/tasks/presentation/delete_with_undo.dart';
+import 'package:memosyne/features/tasks/presentation/widgets/delete_with_undo.dart';
 import 'package:memosyne/features/tasks/providers.dart';
 import 'package:memosyne/l10n/app_localizations.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-/// Dot colors on the calendar. Change them here (for color-blind users, etc.).
-const Color kDotUnfinished = Color(0xFF8B5A3C); // brown
+/// Dot colors on the calendar.
+const Color kDotUnfinished = AppColors.maroonSoft;
 const Color kDotFinished = AppColors.green;
 
 /// "Calendar 2": month grid with a draggable sheet for the selected day.
@@ -33,7 +32,6 @@ class _MonthPageState extends ConsumerState<MonthPage> {
   DateTime _selectedDay = dateOnly(DateTime.now());
 
   /// Deleted tasks waiting out the "Undo" bar (same idea as the Today page).
-  // final Set<int> _pendingDeletes = <int>{};
   late final DeleteWithUndo _deleter;
 
   @override
@@ -51,54 +49,12 @@ class _MonthPageState extends ConsumerState<MonthPage> {
 
   @override
   void dispose() {
-    // for (final id in _pendingDeletes.toList()) {
-    //   _repo.deleteTask(id);
-    // }
     _deleter.flush();
     super.dispose();
   }
 
-  // ----------------------------------------------------------- delete + undo
-
-  // Future<void> _deleteWithUndo(TaskOccurrence occurrence) async {
-  //   if (occurrence.isRecurring) {
-  //     final ok = await confirmDeleteAllRepeats(context);
-  //     if (!ok || !mounted) return;
-  //   }
-  //   final l10n = AppLocalizations.of(context)!;
-  //   final id = occurrence.task.id;
-  //   final messenger = ScaffoldMessenger.of(context);
-
-  //   setState(() => _pendingDeletes.add(id));
-  //   messenger.clearSnackBars();
-  //   messenger
-  //       .showSnackBar(
-  //         SnackBar(
-  //           content: Text(l10n.taskDeleted),
-  //           duration: const Duration(seconds: 4),
-  //           persist: false,
-  //           action: SnackBarAction(
-  //             label: l10n.undo,
-  //             onPressed: () {
-  //               if (mounted) setState(() => _pendingDeletes.remove(id));
-  //             },
-  //           ),
-  //         ),
-  //       )
-  //       .closed
-  //       .then((_) => _commitDelete(id));
-  // }
-
-  // Future<void> _commitDelete(int id) async {
-  //   if (!_pendingDeletes.contains(id)) return; // user pressed Undo
-  //   await _repo.deleteTask(id);
-  //   if (mounted) setState(() => _pendingDeletes.remove(id));
-  // }
-
   // ------------------------------------------------------------------- cards
 
-  /// If your TaskCard has different parameters than this, copy what your
-  /// Today page (calendar_page.dart) passes to TaskCard and edit only here.
   Widget _taskCard(TaskOccurrence occ) {
     return TaskCard(
       occurrence: occ,

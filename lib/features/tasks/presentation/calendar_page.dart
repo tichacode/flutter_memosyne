@@ -4,11 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:memosyne/core/theme/app_theme.dart';
 import 'package:memosyne/core/utils/date_keys.dart';
-import 'package:memosyne/features/tasks/data/task_models.dart';
 import 'package:memosyne/features/tasks/data/tasks_repository.dart';
 import 'package:memosyne/features/tasks/presentation/widgets/task_card.dart';
-import 'package:memosyne/features/tasks/presentation/widgets/repeat_dialog.dart';
-import 'package:memosyne/features/tasks/presentation/delete_with_undo.dart';
+import 'package:memosyne/features/tasks/presentation/widgets/delete_with_undo.dart';
 import 'package:memosyne/features/tasks/providers.dart';
 import 'package:memosyne/l10n/app_localizations.dart';
 import 'package:memosyne/shared/widgets/search_pill.dart';
@@ -27,7 +25,6 @@ class _CalendarPageState extends ConsumerState<CalendarPage>
 
   /// Tasks the user just deleted. They are hidden at once and removed from the
   /// database when the "Undo" bar goes away (or when this page closes).
-  // final Set<int> _pendingDeletes = <int>{};
   late final DeleteWithUndo _deleter;
 
   @override
@@ -47,9 +44,6 @@ class _CalendarPageState extends ConsumerState<CalendarPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    // for (final id in _pendingDeletes.toList()) {
-    //   _repo.deleteTask(id);
-    // }
     _deleter.flush();
     super.dispose();
   }
@@ -61,41 +55,6 @@ class _CalendarPageState extends ConsumerState<CalendarPage>
       ref.invalidate(todayProvider);
     }
   }
-
-  // Future<void> _deleteWithUndo(TaskOccurrence occurrence) async {
-  //   if (occurrence.isRecurring) {
-  //     final ok = await confirmDeleteAllRepeats(context);
-  //     if (!ok || !mounted) return;
-  //   }
-  //   final l10n = AppLocalizations.of(context)!;
-  //   final id = occurrence.task.id;
-  //   final messenger = ScaffoldMessenger.of(context);
-
-  //   setState(() => _pendingDeletes.add(id));
-  //   messenger.clearSnackBars();
-  //   messenger
-  //       .showSnackBar(
-  //         SnackBar(
-  //           content: Text(l10n.taskDeleted),
-  //           duration: const Duration(seconds: 4),
-  //           persist: false,
-  //           action: SnackBarAction(
-  //             label: l10n.undo,
-  //             onPressed: () {
-  //               if (mounted) setState(() => _pendingDeletes.remove(id));
-  //             },
-  //           ),
-  //         ),
-  //       )
-  //       .closed
-  //       .then((_) => _commitDelete(id));
-  // }
-
-  // Future<void> _commitDelete(int id) async {
-  //   if (!_pendingDeletes.contains(id)) return; // user pressed Undo
-  //   await _repo.deleteTask(id);
-  //   if (mounted) setState(() => _pendingDeletes.remove(id));
-  // }
 
   @override
   Widget build(BuildContext context) {

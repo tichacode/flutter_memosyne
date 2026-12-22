@@ -55,7 +55,7 @@ class _NotificationDialogState extends State<_NotificationDialog> {
   Future<void> _addTime() async {
     final picked = await showTimePicker(
       context: context,
-      initialTime: const TimeOfDay(hour: 9, minute: 0),
+      initialTime: const TimeOfDay(hour: 0, minute: 0),
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
         child: child!,
@@ -121,45 +121,45 @@ class _NotificationDialogState extends State<_NotificationDialog> {
                   for (final time in _times)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Slidable(
-                        key: ValueKey(time),
-                        endActionPane: ActionPane(
-                          motion: const BehindMotion(),
-                          extentRatio: 0.30,
-                          children: [
-                            SlidableAction(
-                              onPressed: (_) => setState(
-                                () => _times = List<String>.of(_times)
-                                  ..remove(time),
-                              ),
-                              backgroundColor: AppColors.maroon,
-                              foregroundColor: AppColors.paper,
-                              icon: Icons.delete_outline,
-                              borderRadius: const BorderRadius.horizontal(
-                                right: Radius.circular(12),
-                              ),
-                            ),
-                          ],
-                        ),
                         child: Container(
                           width: double.infinity,
-                          alignment: Alignment.center,
-                          // margin: const EdgeInsets.symmetric(
-                          //   horizontal: 25,
-                          //   vertical: 12,
-                          // ),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 25,
-                            vertical: 12,
+                            horizontal: 5,
+                            vertical: 2,
                           ),
                           decoration: BoxDecoration(
                             color: AppColors.paper,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Text(time),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                flex: 8,
+                                child: Align(
+                                  alignment: Alignment.center, // Aligns child inside the expanded space
+                                  child: Text(time),
+                                ),
+                              ),
+                              Expanded(
+                                flex: 2,
+                                child: IconButton(
+                                  iconSize: 15,
+                                  color: AppColors.maroonSoft,
+                                  icon: const Icon(Icons.close),
+                                  onPressed: () {
+                                    setState(() {
+                                      _times = List<String>.of(_times)
+                                        ..remove(time);
+                                    });
+                                  },
+                                ),
+                              ),
+                              
+                            ]
+                          ),
                         ),
                       ),
-                    ),
+                    // ),
                 ],
               ),
             ),

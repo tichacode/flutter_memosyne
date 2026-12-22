@@ -8,7 +8,7 @@ import 'package:memosyne/core/theme/app_theme.dart';
 import 'package:memosyne/core/utils/date_keys.dart';
 import 'package:memosyne/features/tasks/data/task_models.dart';
 import 'package:memosyne/features/tasks/data/tasks_repository.dart';
-import 'package:memosyne/features/tasks/presentation/delete_with_undo.dart';
+import 'package:memosyne/features/tasks/presentation/widgets/delete_with_undo.dart';
 import 'package:memosyne/features/tasks/presentation/widgets/task_card.dart';
 import 'package:memosyne/features/tasks/providers.dart';
 import 'package:memosyne/l10n/app_localizations.dart';
@@ -70,8 +70,6 @@ class _TaskSearchPageState extends ConsumerState<TaskSearchPage> {
 
   // ------------------------------------------------------------------- cards
 
-  /// Same as the card builder on your month page: if your TaskCard has other
-  /// parameters, copy the `_taskCard` function from month_page.dart here.
   Widget _taskCard(TaskOccurrence occ) {
     final key = dateKey(occ.date);
     return TaskCard(

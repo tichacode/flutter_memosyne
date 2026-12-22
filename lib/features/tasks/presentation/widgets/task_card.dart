@@ -52,6 +52,9 @@ class TaskCard extends StatelessWidget {
             foregroundColor: AppColors.maroon,
             icon: Icons.edit_outlined,
             label: l10n.editTask,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(16),
+            ),
           ),
           SlidableAction(
             onPressed: (_) => onDelete(),
@@ -59,8 +62,8 @@ class TaskCard extends StatelessWidget {
             foregroundColor: AppColors.paper,
             icon: Icons.delete_outline,
             label: l10n.delete,
-            borderRadius: const BorderRadius.horizontal(
-              right: Radius.circular(16),
+            borderRadius: const BorderRadius.all(
+              Radius.circular(16),
             ),
           ),
         ],

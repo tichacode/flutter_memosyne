@@ -1,5 +1,10 @@
+import 'package:intl/intl.dart';
 import 'package:memosyne/core/utils/date_keys.dart';
 import 'package:rrule/rrule.dart';
+
+/// Weekday number (1 = Monday .. 7 = Sunday) -> short local name.
+String weekdayName(String locale, int weekday) =>
+    DateFormat.E(locale).format(DateTime(2024, 1, weekday)); // 1 Jan 2024 = Monday
 
 enum RepeatFrequency { daily, weekly, monthly, yearly }
 
@@ -62,7 +67,6 @@ class RepeatSettings {
       );
 
   /// The rule moved [delta] days later (or earlier): weekly weekdays and an
-  /// "until" date move with it. Used when a series is shifted to other dates.
   RepeatSettings shiftedByDays(int delta) {
     if (delta == 0) return this;
     var days = weekdays;
@@ -76,7 +80,7 @@ class RepeatSettings {
       weekdays: days,
       monthlyLastDay: monthlyLastDay,
       endType: endType,
-      until: end == null ? null : addDays(end, delta),
+      until: end, // == null ? null : addDays(end, delta),   /// "until" date move with it. Used when a series is shifted to other dates.
       count: count,
     );
   }

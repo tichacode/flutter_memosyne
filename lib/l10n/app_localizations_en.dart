@@ -22,6 +22,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabNotes => 'Notes';
 
   @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get ok => 'OK';
+
+  @override
   String get allNotes => 'All notes';
 
   @override
@@ -62,15 +74,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteFolderMessage =>
       'The notes inside will not be deleted. They stay in All notes.';
-
-  @override
-  String get delete => 'Delete';
-
-  @override
-  String get cancel => 'Cancel';
-
-  @override
-  String get save => 'Save';
 
   @override
   String selectedCount(int count) {
@@ -128,6 +131,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noFoldersYet => 'No folders yet. Create one from the folder menu.';
 
   @override
+  String get searchNotesTypeHint => 'Type to search your notes';
+
+  @override
+  String get notesOthers => 'Others';
+
+  @override
   String get addTask => 'Add';
 
   @override
@@ -153,6 +162,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskTitleRequired => 'Please enter a title';
+
+  @override
+  String get repeatUntilError =>
+      '* Repeat until the date cannot longer precede the start date';
 
   @override
   String get detailLabel => 'Detail';
@@ -420,7 +433,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editRepeatScopeTitle => 'Apply changes to which occurrences?';
 
   @override
-  String get ok => 'OK';
+  String searchTabTasks(int count) {
+    return 'Tasks ($count)';
+  }
+
+  @override
+  String searchTabRepeating(int count) {
+    return 'Repeating ($count)';
+  }
+
+  @override
+  String get searchTypeHint => 'Type to search your tasks';
+
+  @override
+  String get noResults => 'No results';
+
+  @override
+  String searchNextDate(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String searchLastDate(String date) {
+    return 'Last: $date';
+  }
 
   @override
   String get settingsTitle => 'Settings';
@@ -536,34 +572,75 @@ class AppLocalizationsEn extends AppLocalizations {
       'Open Settings > Apps > Memosyne > Battery and choose \"Unrestricted\" (or \"Don\'t optimize\").\nDo not use \"Force stop\" on the app.\nIf your phone has a battery saver or \"app sleeping\" feature, add Memosyne to its exceptions.';
 
   @override
-  String searchTabTasks(int count) {
-    return 'Tasks ($count)';
+  String get settingsExportTitle => 'Export data';
+
+  @override
+  String get settingsExportSubtitle =>
+      'Save all your tasks and notes in one file, to move them to another phone';
+
+  @override
+  String get settingsImportTitle => 'Import data';
+
+  @override
+  String get settingsImportSubtitle =>
+      'Add the data of a backup file to this phone (nothing is replaced)';
+
+  @override
+  String get exportWorking => 'Preparing your backup...';
+
+  @override
+  String get exportShareTitle => 'Memosyne backup';
+
+  @override
+  String get exportFailedTitle => 'Export failed';
+
+  @override
+  String get exportFailedMessage =>
+      'The backup could not be created. Please try again.';
+
+  @override
+  String get importReading => 'Reading the backup...';
+
+  @override
+  String get importWorking => 'Importing...';
+
+  @override
+  String get importFailedTitle => 'Import failed';
+
+  @override
+  String get importErrInvalid => 'This file is not a Memosyne backup.';
+
+  @override
+  String get importErrNewer =>
+      'This backup was made by a newer version of Memosyne. Please update the app first.';
+
+  @override
+  String get importErrFailed =>
+      'The import could not be completed. Nothing was added.';
+
+  @override
+  String get importConfirmTitle => 'Import this backup?';
+
+  @override
+  String importConfirmMessage(int notes, int tasks, int folders) {
+    return 'This will add $notes notes, $tasks tasks and $folders folders to this phone as new copies. Your current data stays as it is. Importing the same file again will create duplicates.';
   }
 
   @override
-  String searchTabRepeating(int count) {
-    return 'Repeating ($count)';
+  String get importButton => 'Import';
+
+  @override
+  String get importDoneTitle => 'Import complete';
+
+  @override
+  String importDoneMessage(int notes, int tasks) {
+    return 'Added $notes notes and $tasks tasks.';
   }
 
   @override
-  String get searchTypeHint => 'Type to search your tasks';
+  String get importRemindersHint =>
+      'Some imported tasks have reminder notifications. Please check that reminders work on this phone.';
 
   @override
-  String get noResults => 'No results';
-
-  @override
-  String searchNextDate(String date) {
-    return 'Next: $date';
-  }
-
-  @override
-  String searchLastDate(String date) {
-    return 'Last: $date';
-  }
-
-  @override
-  String get searchNotesTypeHint => 'Type to search your notes';
-
-  @override
-  String get notesOthers => 'Others';
+  String get importOpenReminders => 'Open reminders check';
 }

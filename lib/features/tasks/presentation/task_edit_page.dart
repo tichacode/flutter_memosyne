@@ -8,7 +8,7 @@ import 'package:memosyne/features/notes/presentation/widgets/note_card.dart';
 import 'package:memosyne/features/notes/providers.dart';
 import 'package:memosyne/features/tasks/data/task_models.dart';
 import 'package:memosyne/features/tasks/data/repeat_settings.dart';
-import 'package:memosyne/features/tasks/presentation/note_picker_page.dart';
+import 'package:memosyne/features/tasks/presentation/widgets/note_picker_page.dart';
 import 'package:memosyne/features/tasks/presentation/widgets/notification_dialog.dart';
 import 'package:memosyne/features/tasks/presentation/notification_permission_flow.dart';
 import 'package:memosyne/features/tasks/presentation/widgets/repeat_dialog.dart';
@@ -77,6 +77,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
   bool _dirty = false;
   bool _saving = false;
   bool _titleError = false;
+  bool _repeatUntilError = false;
 
   bool get _isNew => widget.details == null;
 
@@ -144,7 +145,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
     setState(() {
       _start = dateOnly(picked);
       if (!_multiDay || _end.isBefore(_start)) _end = _start;
-      _dirty = true;
+      _markDirty();
     });
   }
 
@@ -158,7 +159,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
     if (picked == null) return;
     setState(() {
       _end = dateOnly(picked);
-      _dirty = true;
+      _markDirty();
     });
   }
 
@@ -166,7 +167,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
     setState(() {
       _multiDay = !oneDay;
       _end = _multiDay ? addDays(_start, 1) : _start;
-      _dirty = true;
+      _markDirty();
     });
   }
 
@@ -182,7 +183,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
     setState(() {
       _times = result.times;
       _stopWhenDone = result.stopWhenDone;
-      _dirty = true;
+      _markDirty();
     });
   }
 
@@ -195,7 +196,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
     if (result == null) return;
     setState(() {
       _noteIds = result;
-      _dirty = true;
+      _markDirty();
     });
   }
 
@@ -215,7 +216,8 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
     setState(() {
       _repeat = result.settings;
       _repeatTouched = true;
-      _dirty = true;
+      if (_repeatUntilError) setState(() => _repeatUntilError = false);
+      _markDirty();
     });
   }
 
@@ -228,6 +230,13 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
       setState(() => _titleError = true);
       return;
     }
+    if (_repeat?.until != null) {
+      if (daysBetween(_start, _repeat?.until ?? _start) < 0) {
+        setState(() => _repeatUntilError = true);
+      return;
+      }
+    }
+    
 
     final task = widget.details?.task;
     final editingRepeating = task != null && task.recurrenceRule != null;
@@ -370,7 +379,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                     GestureDetector(
                       onTap: () => setState(() {
                         _isDone = !_isDone;
-                        _dirty = true;
+                        _markDirty();
                       }),
                       child: Container(
                         width: 32,
@@ -478,12 +487,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
 
             // ---- recurrence (popup comes in part 2F)
             _SectionLabel(l10n.recurrenceLabel),
-            // _Box(
-            //   text: l10n.doesNotRepeat,
-            //   enabled: false,
-            //   onTap: () => ScaffoldMessenger.of(context)
-            //       .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
-            // ),
+            _ErrorLabel(l10n.repeatUntilError, _repeatUntilError),
             _Box(
               text: _repeat == null
                   ? l10n.doesNotRepeat
@@ -549,6 +553,38 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                     ),
                 ],
               ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ErrorLabel extends StatelessWidget {
+  const _ErrorLabel(this.text, this.isError);
+
+  final String text;
+  final bool isError;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isError) return SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, bottom: 8),
+      child: SizedBox(
+        height: 40,
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                text,
+                style: const TextStyle(
+                    color: AppColors.danger,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+              ),
+            ),
           ],
         ),
       ),

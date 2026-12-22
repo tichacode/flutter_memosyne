@@ -168,6 +168,9 @@ class TaskNotes extends Table {
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(driftDatabase(name: 'memosyne'));
 
+  /// Opens another database file (used to read a backup).
+  AppDatabase.fromExecutor(QueryExecutor executor) : super(executor);
+
   @override
   int get schemaVersion => 2;
 

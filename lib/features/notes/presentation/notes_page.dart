@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:memosyne/core/database/app_database.dart';
-import 'package:memosyne/core/theme/app_theme.dart';
 import 'package:memosyne/features/notes/presentation/widgets/folder_drawer.dart';
 import 'package:memosyne/features/notes/presentation/widgets/note_card.dart';
 import 'package:memosyne/features/notes/presentation/widgets/move_to_folder_sheet.dart';

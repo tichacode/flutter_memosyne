@@ -22,6 +22,18 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tabNotes => 'โน้ต';
 
   @override
+  String get delete => 'ลบ';
+
+  @override
+  String get cancel => 'ยกเลิก';
+
+  @override
+  String get save => 'บันทึก';
+
+  @override
+  String get ok => 'ตกลง';
+
+  @override
   String get allNotes => 'โน้ตทั้งหมด';
 
   @override
@@ -31,7 +43,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get searchHint => 'ค้นหา';
 
   @override
-  String get emptyNotes => 'ยังไม่มีโน้ต กดปุ่ม + เพื่อเพิ่ม';
+  String get emptyNotes => 'ไม่มีโน้ต กดปุ่ม + เพื่อเพิ่ม';
 
   @override
   String get addNote => 'สร้างโน้ตใหม่';
@@ -46,13 +58,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get folderNameLabel => 'ชื่อโฟลเดอร์';
 
   @override
-  String get renameFolder => 'เปลี่ยนชื่อ';
+  String get renameFolder => 'เปลี่ยนชื่อโฟลเดอร์';
 
   @override
   String get folderNameRequired => 'กรุณากรอกชื่อโฟลเดอร์';
 
   @override
-  String get folderExists => 'มีโฟลเดอร์ชื่อนี้อยู่แล้ว';
+  String get folderExists => 'มีโฟลเดอร์ชื่อนี้แล้ว';
 
   @override
   String deleteFolderTitle(String name) {
@@ -61,16 +73,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get deleteFolderMessage =>
-      'โน้ตในโฟลเดอร์จะไม่ถูกลบ และยังอยู่ใน \"โน้ตทั้งหมด\"';
-
-  @override
-  String get delete => 'ลบ';
-
-  @override
-  String get cancel => 'ยกเลิก';
-
-  @override
-  String get save => 'บันทึก';
+      'โน้ตในโฟลเดอร์จะไม่ถูกลบและยังอยู่ใน \"โน้ตทั้งหมด\"';
 
   @override
   String selectedCount(int count) {
@@ -122,13 +125,19 @@ class AppLocalizationsTh extends AppLocalizations {
   String get noFoldersYet => 'ยังไม่มีโฟลเดอร์ สร้างได้จากเมนูโฟลเดอร์';
 
   @override
+  String get searchNotesTypeHint => 'พิมพ์เพื่อค้นหาโน้ตของคุณ';
+
+  @override
+  String get notesOthers => 'อื่น ๆ';
+
+  @override
   String get addTask => 'เพิ่ม';
 
   @override
   String get tabTask => 'งาน';
 
   @override
-  String get noTasksToday => 'วันนี้ยังไม่มีงาน';
+  String get noTasksToday => 'ไม่มีงานของวันนี้';
 
   @override
   String get editTask => 'แก้ไข';
@@ -147,6 +156,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get taskTitleRequired => 'กรุณากรอกชื่องาน';
+
+  @override
+  String get repeatUntilError =>
+      '* วันที่สิ้นสุดการทำซ้ำไม่สามารถมาก่อนวันที่เริ่มงานได้';
 
   @override
   String get detailLabel => 'รายละเอียด';
@@ -194,13 +207,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get linkToNoteLabel => 'เชื่อมโยงโน้ต';
 
   @override
-  String get noLinkedNote => 'ยังไม่มีโน้ตที่เชื่อมโยง';
+  String get noLinkedNote => 'ยังไม่มีโน้ต';
 
   @override
   String get done => 'เสร็จสิ้น';
 
   @override
-  String get discardTitle => 'ทิ้งการเปลี่ยนแปลง?';
+  String get discardTitle => 'ละทิ้งการเปลี่ยนแปลง?';
 
   @override
   String get discardMessage => 'การเปลี่ยนแปลงยังไม่ถูกบันทึก';
@@ -215,18 +228,18 @@ class AppLocalizationsTh extends AppLocalizations {
   String get noNotification => 'ไม่มีการแจ้งเตือน';
 
   @override
-  String get permNotificationsTitle => 'อนุญาตการแจ้งเตือน?';
+  String get permNotificationsTitle => 'อนุญาตการแจ้งเตือนหรือไม่?';
 
   @override
   String get permNotificationsMessage =>
       'Memosyne ต้องได้รับอนุญาตเพื่อแจ้งเตือนงานของคุณ';
 
   @override
-  String get permExactTitle => 'แจ้งเตือนตรงเวลา?';
+  String get permExactTitle => 'หากต้องการให้การแจ้งเตือนตรงเวลามากขึ้น';
 
   @override
   String get permExactMessage =>
-      'ในหน้าถัดไป ให้อนุญาต \"การปลุกและการช่วยเตือน\" สำหรับ Memosyne หากไม่อนุญาต การแจ้งเตือนอาจมาช้าไปสองสามนาที';
+      'ในหน้าถัดไป ให้อนุญาต \"การปลุกและการช่วยเตือน\" สำหรับ Memosyne หากไม่อนุญาต การแจ้งเตือนอาจมาช้า2-3นาที';
 
   @override
   String get permNotNow => 'ไว้ทีหลัง';
@@ -386,7 +399,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get deleteRepeatsTitle => 'ลบทุกครั้งที่ทำซ้ำ?';
+  String get deleteRepeatsTitle => 'ลบทุกงานซ้ำหรือไม่?';
 
   @override
   String get deleteRepeatsMessage => 'การลบนี้จะลบงานที่ทำซ้ำทุกครั้งของงานนี้';
@@ -404,10 +417,33 @@ class AppLocalizationsTh extends AppLocalizations {
   String get deleteRepeatScopeTitle => 'ลบครั้งไหนบ้าง?';
 
   @override
-  String get editRepeatScopeTitle => 'ใช้การเปลี่ยนแปลงกับครั้งไหนบ้าง?';
+  String get editRepeatScopeTitle => 'ใช้การเปลี่ยนแปลงนี้กับครั้งไหนบ้าง?';
 
   @override
-  String get ok => 'ตกลง';
+  String searchTabTasks(int count) {
+    return 'งาน ($count)';
+  }
+
+  @override
+  String searchTabRepeating(int count) {
+    return 'ทำซ้ำ ($count)';
+  }
+
+  @override
+  String get searchTypeHint => 'พิมพ์เพื่อค้นหางานของคุณ';
+
+  @override
+  String get noResults => 'ไม่พบผลลัพธ์';
+
+  @override
+  String searchNextDate(String date) {
+    return 'ครั้งถัดไป: $date';
+  }
+
+  @override
+  String searchLastDate(String date) {
+    return 'ครั้งล่าสุด: $date';
+  }
 
   @override
   String get settingsTitle => 'ตั้งค่า';
@@ -434,10 +470,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get checkNotifications => 'การแจ้งเตือน';
 
   @override
-  String get checkExactAlarms => 'ตรงเวลาเป๊ะ (การปลุกและการช่วยเตือน)';
+  String get checkExactAlarms => 'ตรงเวลา (การปลุกและการช่วยเตือน)';
 
   @override
-  String get exactHint => 'หากไม่เปิด การแจ้งเตือนอาจมาช้าไปสองสามนาที';
+  String get exactHint => 'หากไม่เปิด การแจ้งเตือนอาจมาช้าไป2-3นาที';
 
   @override
   String scheduledCount(int count) {
@@ -458,11 +494,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get testStartedMessage =>
-      'จะมาถึงในอีกประมาณ 10 วินาที ตอนนี้ให้ปิด Memosyne ให้สนิท (ปัดออกจากแอปล่าสุด) ล็อกหน้าจอ แล้วรอ หากไม่มีอะไรมา ให้ทำตามขั้นตอนด้านล่าง';
+      'จะมาถึงในอีกประมาณ 10 วินาที ตอนนี้ให้ปิด Memosyne (ปัดออกจากแอปล่าสุด) ล็อกหน้าจอ แล้วรอ หากไม่มีอะไรมา ให้ทำตามขั้นตอนด้านล่าง';
 
   @override
   String get testInexactNote =>
-      'การตั้งเวลาแบบตรงเป๊ะปิดอยู่ จึงอาจมาช้ากว่าเล็กน้อย';
+      'การตั้งแบบตรงเวลาถูกปิดอยู่ จึงอาจมาช้าเล็กน้อย';
 
   @override
   String get testNotAllowed => 'การแจ้งเตือนถูกปิดอยู่ กรุณาอนุญาตก่อน';
@@ -520,34 +556,73 @@ class AppLocalizationsTh extends AppLocalizations {
       'เปิดการตั้งค่า > แอป > Memosyne > แบตเตอรี่ แล้วเลือก \"ไม่จำกัด\" (หรือ \"ไม่ปรับให้เหมาะสม\")\nอย่าใช้ \"บังคับหยุด\" กับแอป\nหากโทรศัพท์มีตัวประหยัดแบตเตอรี่หรือฟีเจอร์ให้แอปสลีป ให้เพิ่ม Memosyne ในรายการยกเว้น';
 
   @override
-  String searchTabTasks(int count) {
-    return 'งาน ($count)';
+  String get settingsExportTitle => 'ส่งออกข้อมูล';
+
+  @override
+  String get settingsExportSubtitle =>
+      'บันทึกงานและโน้ตทั้งหมดไว้ในไฟล์เดียว เพื่อย้ายไปโทรศัพท์เครื่องอื่น';
+
+  @override
+  String get settingsImportTitle => 'นำเข้าข้อมูล';
+
+  @override
+  String get settingsImportSubtitle =>
+      'เพิ่มข้อมูลจากไฟล์สำรองลงในโทรศัพท์เครื่องนี้ (ไม่มีอะไรถูกแทนที่)';
+
+  @override
+  String get exportWorking => 'กำลังเตรียมไฟล์สำรอง...';
+
+  @override
+  String get exportShareTitle => 'ไฟล์สำรอง Memosyne';
+
+  @override
+  String get exportFailedTitle => 'ส่งออกไม่สำเร็จ';
+
+  @override
+  String get exportFailedMessage => 'สร้างไฟล์สำรองไม่ได้ กรุณาลองอีกครั้ง';
+
+  @override
+  String get importReading => 'กำลังอ่านไฟล์สำรอง...';
+
+  @override
+  String get importWorking => 'กำลังนำเข้า...';
+
+  @override
+  String get importFailedTitle => 'นำเข้าไม่สำเร็จ';
+
+  @override
+  String get importErrInvalid => 'ไฟล์นี้ไม่ใช่ไฟล์สำรองของ Memosyne';
+
+  @override
+  String get importErrNewer =>
+      'ไฟล์สำรองนี้สร้างจาก Memosyne เวอร์ชันใหม่กว่า กรุณาอัปเดตแอปก่อน';
+
+  @override
+  String get importErrFailed => 'นำเข้าไม่สำเร็จ ไม่มีข้อมูลใดถูกเพิ่ม';
+
+  @override
+  String get importConfirmTitle => 'นำเข้าไฟล์สำรองนี้?';
+
+  @override
+  String importConfirmMessage(int notes, int tasks, int folders) {
+    return 'จะเพิ่มโน้ต $notes รายการ งาน $tasks รายการ และโฟลเดอร์ $folders รายการ ลงในโทรศัพท์เครื่องนี้เป็นสำเนาใหม่ ข้อมูลปัจจุบันจะไม่เปลี่ยนแปลง หากนำเข้าไฟล์เดิมซ้ำ ข้อมูลจะซ้ำกัน';
   }
 
   @override
-  String searchTabRepeating(int count) {
-    return 'ทำซ้ำ ($count)';
+  String get importButton => 'นำเข้า';
+
+  @override
+  String get importDoneTitle => 'นำเข้าเสร็จแล้ว';
+
+  @override
+  String importDoneMessage(int notes, int tasks) {
+    return 'เพิ่มโน้ต $notes รายการ และงาน $tasks รายการ';
   }
 
   @override
-  String get searchTypeHint => 'พิมพ์เพื่อค้นหางานของคุณ';
+  String get importRemindersHint =>
+      'งานที่นำเข้าบางงานมีการแจ้งเตือน กรุณาตรวจสอบว่าการแจ้งเตือนสามารถใช้งานได้บนโทรศัพท์เครื่องนี้';
 
   @override
-  String get noResults => 'ไม่พบผลลัพธ์';
-
-  @override
-  String searchNextDate(String date) {
-    return 'ครั้งถัดไป: $date';
-  }
-
-  @override
-  String searchLastDate(String date) {
-    return 'ครั้งล่าสุด: $date';
-  }
-
-  @override
-  String get searchNotesTypeHint => 'พิมพ์เพื่อค้นหาโน้ตของคุณ';
-
-  @override
-  String get notesOthers => 'อื่น ๆ';
+  String get importOpenReminders => 'เปิดการตรวจสอบการแจ้งเตือน';
 }

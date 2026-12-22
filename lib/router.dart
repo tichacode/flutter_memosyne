@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:memosyne/features/notes/presentation/editor/note_editor_page.dart';
 import 'package:memosyne/features/notes/presentation/notes_page.dart';
 import 'package:memosyne/features/notes/presentation/note_search_page.dart';
-import 'package:memosyne/features/tasks/presentation/debug_tasks_page.dart';
 import 'package:memosyne/features/tasks/presentation/calendar_page.dart';
 import 'package:memosyne/features/tasks/presentation/task_edit_page.dart';
 import 'package:memosyne/features/tasks/presentation/task_read_page.dart';

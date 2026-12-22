@@ -2,10 +2,6 @@ import 'package:intl/intl.dart';
 import 'package:memosyne/features/tasks/data/repeat_settings.dart';
 import 'package:memosyne/l10n/app_localizations.dart';
 
-/// Weekday number (1 = Monday .. 7 = Sunday) -> short local name.
-String weekdayName(String locale, int weekday) =>
-    DateFormat.E(locale).format(DateTime(2024, 1, weekday)); // 1 Jan 2024 = Monday
-
 /// Human text such as "Every 2 weeks, on Mon, Wed, until 31 Dec 2027".
 String describeRepeat(
   AppLocalizations l10n,

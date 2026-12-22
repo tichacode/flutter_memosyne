@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:memosyne/core/utils/date_keys.dart';
 import 'package:memosyne/features/tasks/data/repeat_settings.dart';
-import 'package:memosyne/features/tasks/presentation/widgets/repeat_summary.dart';
 import 'package:memosyne/l10n/app_localizations.dart';
 
 /// Result of the Repeat popup. [settings] null = "Does not repeat".
@@ -23,29 +22,6 @@ Future<RepeatDialogResult?> showRepeatDialog(
     context: context,
     builder: (_) => _RepeatDialog(startDate: startDate, current: current),
   );
-}
-
-/// Used by swipe-Delete on a repeating task (until part 2G).
-Future<bool> confirmDeleteAllRepeats(BuildContext context) async {
-  final l10n = AppLocalizations.of(context)!;
-  final result = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(l10n.deleteRepeatsTitle),
-      content: Text(l10n.deleteRepeatsMessage),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: Text(l10n.delete),
-        ),
-      ],
-    ),
-  );
-  return result ?? false;
 }
 
 class _RepeatDialog extends StatefulWidget {
@@ -116,10 +92,11 @@ class _RepeatDialogState extends State<_RepeatDialog> {
   }
 
   Future<void> _pickUntil() async {
+    final firstDate = daysBetween(_start, _until ?? _start) > 0 ? _start : _until;
     final picked = await showDatePicker(
       context: context,
       initialDate: _until ?? addDays(_start, 30),
-      firstDate: _start,
+      firstDate: firstDate ?? _start,
       lastDate: DateTime(2100),
     );
     if (picked != null) setState(() => _until = dateOnly(picked));

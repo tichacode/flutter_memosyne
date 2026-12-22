@@ -6,13 +6,17 @@
   "tabCalendar": "Calendar",
   "tabNotes": "Notes",
 
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "save": "Save",
+  "ok": "OK",
+
   "allNotes": "All notes",
   "untitled": "Untitled",
   "searchHint": "Search",
   "emptyNotes": "No notes yet. Tap + to add one.",
   "addNote": "New note",
   "openFolders": "Folders",
-
   "addFolder": "Add folder",
   "folderNameLabel": "Folder name",
   "renameFolder": "Rename",
@@ -23,10 +27,6 @@
     "placeholders": { "name": { "type": "String" } }
   },
   "deleteFolderMessage": "The notes inside will not be deleted. They stay in All notes.",
-
-  "delete": "Delete",
-  "cancel": "Cancel",
-  "save": "Save",
 
   "selectedCount": "{count} selected",
   "@selectedCount": {
@@ -53,6 +53,9 @@
   "noFolder": "No folder",
   "noFoldersYet": "No folders yet. Create one from the folder menu.",
 
+  "searchNotesTypeHint": "Type to search your notes",
+  "notesOthers": "Others",
+
   "addTask": "Add",
   "tabTask": "Task",
   "noTasksToday": "No tasks today",
@@ -61,8 +64,9 @@
   "undo": "Undo",
   "openMonthView": "Month calendar",
 
-    "taskTitleHint": "Title",
+  "taskTitleHint": "Title",
   "taskTitleRequired": "Please enter a title",
+  "repeatUntilError": "* Repeat until the date cannot longer precede the start date",
   "detailLabel": "Detail",
   "detailHint": "Add detail here",
   "dateLabel": "Date",
@@ -102,7 +106,7 @@
   "doneCount": "Done: {count}",
   "@doneCount": { "placeholders": { "count": { "type": "int" } } },
 
-    "repeatTitle": "Repeat",
+  "repeatTitle": "Repeat",
   "repeatDaily": "Daily",
   "repeatWeekly": "Weekly",
   "repeatMonthly": "Monthly",
@@ -149,7 +153,17 @@
   "deleteRepeatScopeTitle": "Delete which occurrences?",
   "editRepeatScopeTitle": "Apply changes to which occurrences?",
 
-  "ok": "OK",
+  "searchTabTasks": "Tasks ({count})",
+  "@searchTabTasks": { "placeholders": { "count": { "type": "int" } } },
+  "searchTabRepeating": "Repeating ({count})",
+  "@searchTabRepeating": { "placeholders": { "count": { "type": "int" } } },
+  "searchTypeHint": "Type to search your tasks",
+  "noResults": "No results",
+  "searchNextDate": "Next: {date}",
+  "@searchNextDate": { "placeholders": { "date": { "type": "String" } } },
+  "searchLastDate": "Last: {date}",
+  "@searchLastDate": { "placeholders": { "date": { "type": "String" } } },
+
   "settingsTitle": "Settings",
   "remindersCheckTitle": "Reminders check",
   "remindersCheckSubtitle": "Make sure your reminders arrive on time",
@@ -185,17 +199,27 @@
   "brandStepsHuawei": "Open Settings > Battery > App launch, find Memosyne and switch it to manual.\nTurn on \"Auto-launch\", \"Secondary launch\" and \"Run in background\".\nLock Memosyne in the recent apps screen.",
   "brandStepsGeneric": "Open Settings > Apps > Memosyne > Battery and choose \"Unrestricted\" (or \"Don't optimize\").\nDo not use \"Force stop\" on the app.\nIf your phone has a battery saver or \"app sleeping\" feature, add Memosyne to its exceptions.",
 
-  "searchTabTasks": "Tasks ({count})",
-  "@searchTabTasks": { "placeholders": { "count": { "type": "int" } } },
-  "searchTabRepeating": "Repeating ({count})",
-  "@searchTabRepeating": { "placeholders": { "count": { "type": "int" } } },
-  "searchTypeHint": "Type to search your tasks",
-  "noResults": "No results",
-  "searchNextDate": "Next: {date}",
-  "@searchNextDate": { "placeholders": { "date": { "type": "String" } } },
-  "searchLastDate": "Last: {date}",
-  "@searchLastDate": { "placeholders": { "date": { "type": "String" } } },
-
-  "searchNotesTypeHint": "Type to search your notes",
-  "notesOthers": "Others"
+  "settingsExportTitle": "Export data",
+  "settingsExportSubtitle": "Save all your tasks and notes in one file, to move them to another phone",
+  "settingsImportTitle": "Import data",
+  "settingsImportSubtitle": "Add the data of a backup file to this phone (nothing is replaced)",
+  "exportWorking": "Preparing your backup...",
+  "exportShareTitle": "Memosyne backup",
+  "exportFailedTitle": "Export failed",
+  "exportFailedMessage": "The backup could not be created. Please try again.",
+  "importReading": "Reading the backup...",
+  "importWorking": "Importing...",
+  "importFailedTitle": "Import failed",
+  "importErrInvalid": "This file is not a Memosyne backup.",
+  "importErrNewer": "This backup was made by a newer version of Memosyne. Please update the app first.",
+  "importErrFailed": "The import could not be completed. Nothing was added.",
+  "importConfirmTitle": "Import this backup?",
+  "importConfirmMessage": "This will add {notes} notes, {tasks} tasks and {folders} folders to this phone as new copies. Your current data stays as it is. Importing the same file again will create duplicates.",
+  "@importConfirmMessage": { "placeholders": { "notes": { "type": "int" }, "tasks": { "type": "int" }, "folders": { "type": "int" } } },
+  "importButton": "Import",
+  "importDoneTitle": "Import complete",
+  "importDoneMessage": "Added {notes} notes and {tasks} tasks.",
+  "@importDoneMessage": { "placeholders": { "notes": { "type": "int" }, "tasks": { "type": "int" } } },
+  "importRemindersHint": "Some imported tasks have reminder notifications. Please check that reminders work on this phone.",
+  "importOpenReminders": "Open reminders check"
 }

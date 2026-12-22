@@ -122,6 +122,30 @@ abstract class AppLocalizations {
   /// **'Notes'**
   String get tabNotes;
 
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
   /// No description provided for @allNotes.
   ///
   /// In en, this message translates to:
@@ -199,24 +223,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The notes inside will not be deleted. They stay in All notes.'**
   String get deleteFolderMessage;
-
-  /// No description provided for @delete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get delete;
-
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
-
-  /// No description provided for @save.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get save;
 
   /// No description provided for @selectedCount.
   ///
@@ -308,6 +314,18 @@ abstract class AppLocalizations {
   /// **'No folders yet. Create one from the folder menu.'**
   String get noFoldersYet;
 
+  /// No description provided for @searchNotesTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type to search your notes'**
+  String get searchNotesTypeHint;
+
+  /// No description provided for @notesOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get notesOthers;
+
   /// No description provided for @addTask.
   ///
   /// In en, this message translates to:
@@ -361,6 +379,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a title'**
   String get taskTitleRequired;
+
+  /// No description provided for @repeatUntilError.
+  ///
+  /// In en, this message translates to:
+  /// **'* Repeat until the date cannot longer precede the start date'**
+  String get repeatUntilError;
 
   /// No description provided for @detailLabel.
   ///
@@ -776,11 +800,41 @@ abstract class AppLocalizations {
   /// **'Apply changes to which occurrences?'**
   String get editRepeatScopeTitle;
 
-  /// No description provided for @ok.
+  /// No description provided for @searchTabTasks.
   ///
   /// In en, this message translates to:
-  /// **'OK'**
-  String get ok;
+  /// **'Tasks ({count})'**
+  String searchTabTasks(int count);
+
+  /// No description provided for @searchTabRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating ({count})'**
+  String searchTabRepeating(int count);
+
+  /// No description provided for @searchTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type to search your tasks'**
+  String get searchTypeHint;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get noResults;
+
+  /// No description provided for @searchNextDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String searchNextDate(String date);
+
+  /// No description provided for @searchLastDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Last: {date}'**
+  String searchLastDate(String date);
 
   /// No description provided for @settingsTitle.
   ///
@@ -974,53 +1028,131 @@ abstract class AppLocalizations {
   /// **'Open Settings > Apps > Memosyne > Battery and choose \"Unrestricted\" (or \"Don\'t optimize\").\nDo not use \"Force stop\" on the app.\nIf your phone has a battery saver or \"app sleeping\" feature, add Memosyne to its exceptions.'**
   String get brandStepsGeneric;
 
-  /// No description provided for @searchTabTasks.
+  /// No description provided for @settingsExportTitle.
   ///
   /// In en, this message translates to:
-  /// **'Tasks ({count})'**
-  String searchTabTasks(int count);
+  /// **'Export data'**
+  String get settingsExportTitle;
 
-  /// No description provided for @searchTabRepeating.
+  /// No description provided for @settingsExportSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Repeating ({count})'**
-  String searchTabRepeating(int count);
+  /// **'Save all your tasks and notes in one file, to move them to another phone'**
+  String get settingsExportSubtitle;
 
-  /// No description provided for @searchTypeHint.
+  /// No description provided for @settingsImportTitle.
   ///
   /// In en, this message translates to:
-  /// **'Type to search your tasks'**
-  String get searchTypeHint;
+  /// **'Import data'**
+  String get settingsImportTitle;
 
-  /// No description provided for @noResults.
+  /// No description provided for @settingsImportSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'No results'**
-  String get noResults;
+  /// **'Add the data of a backup file to this phone (nothing is replaced)'**
+  String get settingsImportSubtitle;
 
-  /// No description provided for @searchNextDate.
+  /// No description provided for @exportWorking.
   ///
   /// In en, this message translates to:
-  /// **'Next: {date}'**
-  String searchNextDate(String date);
+  /// **'Preparing your backup...'**
+  String get exportWorking;
 
-  /// No description provided for @searchLastDate.
+  /// No description provided for @exportShareTitle.
   ///
   /// In en, this message translates to:
-  /// **'Last: {date}'**
-  String searchLastDate(String date);
+  /// **'Memosyne backup'**
+  String get exportShareTitle;
 
-  /// No description provided for @searchNotesTypeHint.
+  /// No description provided for @exportFailedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Type to search your notes'**
-  String get searchNotesTypeHint;
+  /// **'Export failed'**
+  String get exportFailedTitle;
 
-  /// No description provided for @notesOthers.
+  /// No description provided for @exportFailedMessage.
   ///
   /// In en, this message translates to:
-  /// **'Others'**
-  String get notesOthers;
+  /// **'The backup could not be created. Please try again.'**
+  String get exportFailedMessage;
+
+  /// No description provided for @importReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the backup...'**
+  String get importReading;
+
+  /// No description provided for @importWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing...'**
+  String get importWorking;
+
+  /// No description provided for @importFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed'**
+  String get importFailedTitle;
+
+  /// No description provided for @importErrInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a Memosyne backup.'**
+  String get importErrInvalid;
+
+  /// No description provided for @importErrNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of Memosyne. Please update the app first.'**
+  String get importErrNewer;
+
+  /// No description provided for @importErrFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The import could not be completed. Nothing was added.'**
+  String get importErrFailed;
+
+  /// No description provided for @importConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import this backup?'**
+  String get importConfirmTitle;
+
+  /// No description provided for @importConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will add {notes} notes, {tasks} tasks and {folders} folders to this phone as new copies. Your current data stays as it is. Importing the same file again will create duplicates.'**
+  String importConfirmMessage(int notes, int tasks, int folders);
+
+  /// No description provided for @importButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importButton;
+
+  /// No description provided for @importDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete'**
+  String get importDoneTitle;
+
+  /// No description provided for @importDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {notes} notes and {tasks} tasks.'**
+  String importDoneMessage(int notes, int tasks);
+
+  /// No description provided for @importRemindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Some imported tasks have reminder notifications. Please check that reminders work on this phone.'**
+  String get importRemindersHint;
+
+  /// No description provided for @importOpenReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Open reminders check'**
+  String get importOpenReminders;
 }
 
 class _AppLocalizationsDelegate
