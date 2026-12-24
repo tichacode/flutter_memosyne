@@ -10,6 +10,8 @@
   "cancel": "ยกเลิก",
   "save": "บันทึก",
   "ok": "ตกลง",
+  "skip": "ข้าม",
+  "start": "เริ่มกันเลย!",
 
   "allNotes": "โน้ตทั้งหมด",
   "untitled": "ไม่มีชื่อเรื่อง",
@@ -193,5 +195,14 @@
   "importDoneTitle": "นำเข้าเสร็จแล้ว",
   "importDoneMessage": "เพิ่มโน้ต {notes} รายการ และงาน {tasks} รายการ",
   "importRemindersHint": "งานที่นำเข้าบางงานมีการแจ้งเตือน กรุณาตรวจสอบว่าการแจ้งเตือนสามารถใช้งานได้บนโทรศัพท์เครื่องนี้",
-  "importOpenReminders": "เปิดการตรวจสอบการแจ้งเตือน"
+  "importOpenReminders": "เปิดการตรวจสอบการแจ้งเตือน",
+
+  "onboardingWelcomeTitle": "ยินดีต้อนรับสู่ Memosyne!",
+  "onboardingWelcomeDesc": "เราจะช่วยให้คุณจัดการงานและจดบันทึกได้ง่ายยิ่งขึ้น",
+  "onboardingTaskTitle": "ติดตามงานของวันนี้และรับการแจ้งเตือน",
+  "onboardingTaskDesc": "จัดการงานของคุณง่าย ๆ ด้วยการปัดกล่องงานไปทางด้านซ้าย",
+  "onboardingNoteTitle": "จัดระเบียบบันทึกได้ในคลิ๊กเดียว",
+  "onboardingNoteDesc": "กดค้างเพื่อเลือกโน๊ตและจัดเข้าสู่โฟลเดอร์",
+  "onboardingEndTitle": "มาเริ่มกันเลย",
+  "onboardingEndDesc": "ไปสำรวจฟีเจอร์ทั้งหมดนี้ด้วยตัวคุณเอง!"
 }

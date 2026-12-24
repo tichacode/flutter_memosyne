@@ -146,6 +146,18 @@ abstract class AppLocalizations {
   /// **'OK'**
   String get ok;
 
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'SKIP'**
+  String get skip;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
   /// No description provided for @allNotes.
   ///
   /// In en, this message translates to:
@@ -1153,6 +1165,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open reminders check'**
   String get importOpenReminders;
+
+  /// No description provided for @onboardingWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Memosyne!'**
+  String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingWelcomeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'We will help you manage tasks and notes in one place'**
+  String get onboardingWelcomeDesc;
+
+  /// No description provided for @onboardingTaskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track today\'s tasks and get notifications'**
+  String get onboardingTaskTitle;
+
+  /// No description provided for @onboardingTaskDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your tasks with one slide and check all tasks in the calendar'**
+  String get onboardingTaskDesc;
+
+  /// No description provided for @onboardingNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage notes in one tab'**
+  String get onboardingNoteTitle;
+
+  /// No description provided for @onboardingNoteDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to select a note and rearrange it into a folder'**
+  String get onboardingNoteDesc;
+
+  /// No description provided for @onboardingEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingEndTitle;
+
+  /// No description provided for @onboardingEndDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s explore all features!'**
+  String get onboardingEndDesc;
 }
 
 class _AppLocalizationsDelegate

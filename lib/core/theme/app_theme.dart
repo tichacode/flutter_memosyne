@@ -29,7 +29,7 @@ class AppTheme {
       onSurface: AppColors.maroon,
       error: AppColors.danger,
     );
-    final base = ThemeData(useMaterial3: true, colorScheme: scheme);
+    final base = ThemeData(useMaterial3: true, colorScheme: scheme, fontFamily: "BaiJamjuree");
     // Font: default for now. Set `fontFamily` here when you pick a Thai+English font.
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.cream,

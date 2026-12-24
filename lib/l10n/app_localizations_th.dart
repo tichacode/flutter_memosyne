@@ -34,6 +34,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get ok => 'ตกลง';
 
   @override
+  String get skip => 'ข้าม';
+
+  @override
+  String get start => 'เริ่มกันเลย!';
+
+  @override
   String get allNotes => 'โน้ตทั้งหมด';
 
   @override
@@ -625,4 +631,30 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get importOpenReminders => 'เปิดการตรวจสอบการแจ้งเตือน';
+
+  @override
+  String get onboardingWelcomeTitle => 'ยินดีต้อนรับสู่ Memosyne!';
+
+  @override
+  String get onboardingWelcomeDesc =>
+      'เราจะช่วยให้คุณจัดการงานและจดบันทึกได้ง่ายยิ่งขึ้น';
+
+  @override
+  String get onboardingTaskTitle => 'ติดตามงานของวันนี้และรับการแจ้งเตือน';
+
+  @override
+  String get onboardingTaskDesc =>
+      'จัดการงานของคุณง่าย ๆ ด้วยการปัดกล่องงานไปทางด้านซ้าย';
+
+  @override
+  String get onboardingNoteTitle => 'จัดระเบียบบันทึกได้ในคลิ๊กเดียว';
+
+  @override
+  String get onboardingNoteDesc => 'กดค้างเพื่อเลือกโน๊ตและจัดเข้าสู่โฟลเดอร์';
+
+  @override
+  String get onboardingEndTitle => 'มาเริ่มกันเลย';
+
+  @override
+  String get onboardingEndDesc => 'ไปสำรวจฟีเจอร์ทั้งหมดนี้ด้วยตัวคุณเอง!';
 }

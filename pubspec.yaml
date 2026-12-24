@@ -15,9 +15,11 @@ dependencies:
   file_selector: ^1.1.0
   flutter:
     sdk: flutter
+  flutter_launcher_icons: ^0.14.4
   flutter_local_notifications: 22.3.3
   flutter_localizations:
     sdk: flutter
+  flutter_native_splash: ^2.4.8
   flutter_quill: 11.6.0
   flutter_riverpod: ^3.5.0
   flutter_slidable: ^5.2.0
@@ -39,6 +41,38 @@ dev_dependencies:
   drift_dev: ^2.35.3
   build_runner: ^2.17.1
 
+flutter_launcher_icons:
+  android: true
+  image_path: "assets/icon/memosyne logo with bg 1024_1024_full.png"
+  adaptive_icon_foreground: "assets/icon/memosyne logo 1024_1024_full.png"
+  adaptive_icon_background: "assets/icon/background logo 1024_1024_full.png"
+
+flutter_native_splash:
+  android: true
+  color: "#FCEDB1"
+  image: "assets/splash/memosyne logo 1024_1024_full.png"
+  branding: "assets/splash/tichacode.png"
+
+  branding_bottom_padding_ios: 35
+
+  android_12:
+    color: "#FCEDB1"
+    image: "assets/splash/memosyne logo 1024_1024.png"
+    branding: "assets/splash/tichacode.png"
+
 flutter:
   generate: true
   uses-material-design: true
+
+  fonts:
+    - family: BaiJamjuree
+      fonts:
+        - asset: fonts/BaiJamjuree-Regular.ttf
+        - asset: fonts/BaiJamjuree-Italic.ttf
+          style: italic
+        - asset: fonts/BaiJamjuree-Bold.ttf
+          weight: 700
+
+  assets:
+    - assets/onboarding_screen/
+

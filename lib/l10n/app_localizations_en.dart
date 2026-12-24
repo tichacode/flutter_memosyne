@@ -34,6 +34,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ok => 'OK';
 
   @override
+  String get skip => 'SKIP';
+
+  @override
+  String get start => 'Start';
+
+  @override
   String get allNotes => 'All notes';
 
   @override
@@ -643,4 +649,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importOpenReminders => 'Open reminders check';
+
+  @override
+  String get onboardingWelcomeTitle => 'Welcome to Memosyne!';
+
+  @override
+  String get onboardingWelcomeDesc =>
+      'We will help you manage tasks and notes in one place';
+
+  @override
+  String get onboardingTaskTitle =>
+      'Track today\'s tasks and get notifications';
+
+  @override
+  String get onboardingTaskDesc =>
+      'Manage your tasks with one slide and check all tasks in the calendar';
+
+  @override
+  String get onboardingNoteTitle => 'Manage notes in one tab';
+
+  @override
+  String get onboardingNoteDesc =>
+      'Hold to select a note and rearrange it into a folder';
+
+  @override
+  String get onboardingEndTitle => 'Get started';
+
+  @override
+  String get onboardingEndDesc => 'Let\'s explore all features!';
 }

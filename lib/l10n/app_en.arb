@@ -10,6 +10,8 @@
   "cancel": "Cancel",
   "save": "Save",
   "ok": "OK",
+  "skip": "SKIP",
+  "start": "Start",
 
   "allNotes": "All notes",
   "untitled": "Untitled",
@@ -221,5 +223,14 @@
   "importDoneMessage": "Added {notes} notes and {tasks} tasks.",
   "@importDoneMessage": { "placeholders": { "notes": { "type": "int" }, "tasks": { "type": "int" } } },
   "importRemindersHint": "Some imported tasks have reminder notifications. Please check that reminders work on this phone.",
-  "importOpenReminders": "Open reminders check"
+  "importOpenReminders": "Open reminders check",
+
+  "onboardingWelcomeTitle": "Welcome to Memosyne!",
+  "onboardingWelcomeDesc": "We will help you manage tasks and notes in one place",
+  "onboardingTaskTitle": "Track today's tasks and get notifications",
+  "onboardingTaskDesc": "Manage your tasks with one slide and check all tasks in the calendar",
+  "onboardingNoteTitle": "Manage notes in one tab",
+  "onboardingNoteDesc": "Hold to select a note and rearrange it into a folder",
+  "onboardingEndTitle": "Get started",
+  "onboardingEndDesc": "Let's explore all features!"
 }
